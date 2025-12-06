@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard 3 - Financial Details</title>
+  <link rel="stylesheet" href="dashboard3.css" />
+</head>
+<body>
+
+  <!-- Blurred background -->
+  <div class="background"></div>
+
+  <!-- Main card matching dashboard2 style -->
+  <div class="dashboard3-container">
+
+    <h2>Financial Evaluation Form</h2>
+
+    <!-- Step 1: Loan -->
+    <div class="form-step active" id="step1">
+      <h3>Loan Details</h3>
+
+      <label for="loanAmount">Current Loan Amount (₹)</label>
+      <input id="loanAmount" type="number" placeholder="Enter loan amount" />
+
+      <label for="loanEmi">Monthly EMI (₹)</label>
+      <input id="loanEmi" type="number" placeholder="Enter EMI amount" />
+
+      <label for="loanType">Loan Type</label>
+      <select id="loanType">
+        <option value="">Select loan type</option>
+        <option>Home Loan</option>
+        <option>Car Loan</option>
+        <option>Personal Loan</option>
+        <option>Education Loan</option>
+      </select>
+
+      <button class="next-btn" data-step="1">Next</button>
+    </div>
+
+    <!-- Step 2: Investments -->
+    <div class="form-step" id="step2">
+      <h3>Investment Details</h3>
+
+      <label for="equity">Equity Investment (₹)</label>
+      <input id="equity" type="number" placeholder="Enter equity amount" />
+
+      <label for="debt">Debt Investment (₹)</label>
+      <input id="debt" type="number" placeholder="Enter debt amount" />
+
+      <label for="assets">Asset Investment (₹)</label>
+      <input id="assets" type="number" placeholder="Enter asset amount" />
+
+      <label for="otherInvest">Other Investments (₹)</label>
+      <input id="otherInvest" type="number" placeholder="Enter other investments" />
+
+      <button class="next-btn" data-step="2">Next</button>
+    </div>
+
+    <!-- Step 3: Tax -->
+    <div class="form-step" id="step3">
+      <h3>Tax Planning</h3>
+
+      <label for="tax80c">Section 80C Investment (₹)</label>
+      <input id="tax80c" type="number" placeholder="Enter amount" />
+
+      <label for="health80d">Health Insurance (80D) (₹)</label>
+      <input id="health80d" type="number" placeholder="Enter amount" />
+
+      <label for="homeInterest">Home Loan Interest Claim (₹)</label>
+      <input id="homeInterest" type="number" placeholder="Enter amount" />
+
+      <button class="next-btn" data-step="3">Next</button>
+    </div>
+
+    <!-- Step 4: Goals -->
+    <div class="form-step" id="step4">
+      <h3>Pending Goals</h3>
+
+      <label for="houseGoal">House Goal (₹)</label>
+      <input id="houseGoal" type="number" placeholder="Enter amount" />
+
+      <label for="carGoal">Car Goal (₹)</label>
+      <input id="carGoal" type="number" placeholder="Enter amount" />
+
+      <label for="otherGoal">Other Future Goals (₹)</label>
+      <input id="otherGoal" type="number" placeholder="Enter amount" />
+
+      <label>Kids Planning</label>
+      <label class="switch">
+        <input id="kidsToggle" type="checkbox" />
+        <span class="slider"></span>
+      </label>
+
+      <button class="next-btn" data-step="4">Next</button>
+    </div>
+
+    <!-- Step 5: Retirement -->
+    <div class="form-step" id="step5">
+      <h3>Retirement Planning</h3>
+
+      <label for="retireAge">Retirement Age</label>
+      <input id="retireAge" type="number" placeholder="Enter retirement age" />
+
+      <label for="lifeExpect">Life Expectancy (Age)</label>
+      <input id="lifeExpect" type="number" placeholder="Enter expected age" />
+
+      <button class="next-btn" data-step="5">Next</button>
+    </div>
+
+    <!-- Step 6: Insurance -->
+    <div class="form-step" id="step6">
+      <h3>Insurance Coverage</h3>
+
+      <label for="healthIns">Health Insurance Cover (₹)</label>
+      <input id="healthIns" type="number" placeholder="Enter sum assured" />
+
+      <label for="lifeIns">Life Insurance Cover (₹)</label>
+      <input id="lifeIns" type="number" placeholder="Enter sum assured" />
+
+      <button class="final-btn">Generate Financial Score</button>
+    </div>
+
+  </div>
+
+  <script src="dashboard3.js"></script>
+</body>
+</html>

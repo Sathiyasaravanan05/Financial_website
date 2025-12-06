@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Score Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <img src="img3.png" class="logo" alt="Logo">
+        <h1 class="site-name">Financial Advisor</h1>
+    </header>
+
+    <div class="score-container">
+        <h2>Financial Score Checker</h2>
+        <p>Enter your financial details to calculate your score:</p>
+        <form id="scoreForm">
+            <input type="number" id="income" placeholder="Monthly Income ($)" required>
+            <input type="number" id="expenses" placeholder="Monthly Expenses ($)" required>
+            <input type="number" id="savings" placeholder="Savings ($)" required>
+            <button type="submit">Calculate Score</button>
+        </form>
+        <p id="result"></p>
+    </div>
+
+    <footer>
+        <p>Contact: support@financialadvisor.com | © 2025 Financial Advisor</p>
+    </footer>
+
+<script>
+document.getElementById("scoreForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let income = parseFloat(document.getElementById("income").value);
+    let expenses = parseFloat(document.getElementById("expenses").value);
+    let savings = parseFloat(document.getElementById("savings").value);
+
+    // Simple financial score formula
+    let score = Math.round((savings / (income + 1)) * 100 - (expenses / (income + 1)) * 50);
+    score = Math.max(Math.min(score, 100), 0); // clamp between 0-100
+
+    document.getElementById("result").innerHTML = `Your financial score is: <strong>${score}/100</strong>`;
+});
+</script>
+</body>
+</html>

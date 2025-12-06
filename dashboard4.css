@@ -1,0 +1,203 @@
+:root{
+  --bg:#ffffff;
+  --muted:#6b7280;
+  --accent:#14b8a6;
+  --blue:#1a73e8;
+  --card-shadow: 0 10px 30px rgba(16,24,40,0.06);
+}
+
+/* base */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color:#111827;
+}
+
+/* layout */
+.page{
+  display:flex;
+  gap:28px;
+  padding:36px;
+  max-width:1200px;
+  margin:0 auto;
+  align-items:flex-start;
+}
+
+/* card base */
+.card{
+  background:#fff;
+  border-radius:12px;
+  box-shadow: var(--card-shadow);
+  padding:18px;
+}
+
+/* LEFT GAUGE */
+.left{ flex:1.2 }
+.gauge-card{
+  text-align:center;
+  position:relative;
+  padding-bottom:10px;
+}
+
+#gaugeCanvas{ width:100%; height:auto; display:block; }
+
+/* center score */
+.gauge-center{ margin-top:-92px; }
+.score-big{
+  display:inline-block;
+  background:var(--accent);
+  color:white;
+  font-weight:800;
+  width:110px;
+  height:110px;
+  line-height:110px;
+  border-radius:60px;
+  font-size:32px;
+  box-shadow:0 8px 20px rgba(20,184,166,0.12);
+}
+
+/* ranges */
+.ranges{
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+  padding:0 14px;
+}
+.r{ color:var(--muted); font-size:13px }
+
+/* points text */
+.points-text{
+  margin-top:14px;
+  font-size:20px;
+  color:#111827;
+}
+
+/* footer */
+.score-footer{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:18px;
+  align-items:center;
+}
+.score-box{
+  background:#f3f4f6;
+  width:120px;
+  padding:8px 0;
+  border-radius:4px;
+  color:var(--accent);
+  font-weight:700;
+  text-align:center;
+}
+.score-date{
+  background:#efefef;
+  padding:8px 12px;
+  border-radius:4px;
+  font-weight:600;
+}
+
+/* RIGHT */
+.right{ flex:1; display:flex; flex-direction:column; gap:18px; }
+
+.suggestion-card{
+  display:flex;
+  gap:14px;
+  padding:14px;
+  align-items:flex-start;
+  border-radius:12px;
+  cursor:pointer;
+  transition: transform .22s ease, box-shadow .22s;
+  position:relative;
+}
+.suggestion-card:hover{
+  transform:scale(1.04);
+  box-shadow:0 14px 40px rgba(16,24,40,0.12);
+}
+
+/* small number */
+.num{
+  min-width:58px;
+  min-height:58px;
+  border-radius:50%;
+  background:#f3f4f6;
+  color:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:20px;
+}
+
+/* content */
+.content h4{ margin:0 0 6px 0; font-size:18px; }
+.content .short{ margin:0; color:var(--muted); font-weight:600; }
+
+/* details appear on hover */
+.details{
+  margin-top:8px;
+  color:#374151;
+  font-size:14px;
+  max-height:0;
+  overflow:hidden;
+  transition: max-height .25s ease, opacity .25s ease;
+  opacity:0;
+}
+.suggestion-card:hover .details{
+  max-height:200px;
+  opacity:1;
+}
+
+/* badge colors */
+#cardPositive .num{ background: linear-gradient(180deg,#d1fae5,#a7f3d0); color:#065f46; }
+#cardImprove .num{ background: linear-gradient(180deg,#fff1f2,#fecaca); color:#7f1d1d; }
+#cardUrgent .num{ background: linear-gradient(180deg,#dbf4ff,#a1e7ff); color:#0b5ea8; }
+
+/* primary button */
+.primary{
+  margin-top:6px;
+  width:100%;
+  padding:12px;
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+  transition: background .15s ease, transform .12s ease;
+}
+.primary:hover{ background:#1557b0; transform:translateY(-2px)}
+
+/* modal */
+.modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.35); z-index:9999; }
+.modal.hidden{ display:none }
+.modal-card{ width:560px; background:#fff; border-radius:12px; padding:20px; box-shadow:0 12px 40px rgba(2,6,23,0.2); position:relative;}
+.modal-close{ position:absolute; right:12px; top:10px; border:none; background:transparent; font-size:18px; cursor:pointer; }
+
+/* responsive */
+@media (max-width:980px){
+  .page{flex-direction:column; padding:18px}
+  .left,.right{ width:100% }
+  .gauge-card{ margin-bottom:8px }
+}
+.r {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  font-size:13px;
+}
+
+.r-label {
+  font-size:12px;
+  margin-top:2px;
+  font-weight:700;
+}
+
+/* Color codes */
+.r-label.poor { color:#dc2626; }
+.r-label.fair { color:#ea580c; }
+.r-label.avg { color:#ca8a04; }
+.r-label.good { color:#65a30d; }
+.r-label.exc { color:#059669; }
+

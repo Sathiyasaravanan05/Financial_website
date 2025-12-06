@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard 4 — Financial Score</title>
+  <link rel="stylesheet" href="dashboard4.css" />
+</head>
+<body>
+  <main class="page">
+    <!-- LEFT: Gauge -->
+    <section class="left">
+      <div class="card gauge-card">
+        <canvas id="gaugeCanvas" width="640" height="360"></canvas>
+
+        <div class="gauge-center">
+          <div id="scoreBig" class="score-big">0</div>
+        </div>
+
+        <div class="ranges" aria-hidden="true">
+  <span class="r">
+    300 - 420
+    <div class="r-label poor">Poor</div>
+  </span>
+  <span class="r">
+    421 - 540
+    <div class="r-label fair">Fair</div>
+  </span>
+  <span class="r">
+    541 - 660
+    <div class="r-label avg">Average</div>
+  </span>
+  <span class="r">
+    661 - 780
+    <div class="r-label good">Good</div>
+  </span>
+  <span class="r">
+    781 - 900
+    <div class="r-label exc">Excellent</div>
+  </span>
+</div>
+
+
+        <div id="pointsText" class="points-text"></div>
+
+        <div class="score-footer">
+          <div id="scoreBox" class="score-box">0</div>
+          <div id="scoreDate" class="score-date">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Suggestion Cards -->
+    <aside class="right">
+      <div class="card suggestion-card" id="cardPositive" data-key="positive">
+        <div class="num" id="numPositive">0</div>
+        <div class="content">
+          <h4>Positive Aspect</h4>
+          <p class="short" id="shortPositive">—</p>
+          <div class="details" id="detailsPositive"></div>
+        </div>
+      </div>
+
+      <div class="card suggestion-card" id="cardImprove" data-key="improve">
+        <div class="num" id="numImprove">0</div>
+        <div class="content">
+          <h4>Require Improvement</h4>
+          <p class="short" id="shortImprove">—</p>
+          <div class="details" id="detailsImprove"></div>
+        </div>
+      </div>
+
+      <div class="card suggestion-card" id="cardUrgent" data-key="urgent">
+        <div class="num" id="numUrgent">0</div>
+        <div class="content">
+          <h4>Urgent Action</h4>
+          <p class="short" id="shortUrgent">—</p>
+          <div class="details" id="detailsUrgent"></div>
+        </div>
+      </div>
+
+      <button id="nextBtn" class="primary">Next</button>
+    </aside>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close">✕</button>
+      <h3 id="modalTitle">Title</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="dashboard4.js"></script>
+</body>
+</html>
